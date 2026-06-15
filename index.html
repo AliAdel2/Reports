@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام إيرادات خدمة العملاء - Pharma Beach Resort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+        body { background: #e2e8f0; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+        /* 🛠️ لوحة التحكم والإدخال */
+        .admin-panel { width: 700px; background: #ffffff; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
+        .panel-title { color: #1e3a8a; font-size: 16px; font-weight: 800; margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+        .input-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 15px; }
+        .input-field { display: flex; flex-direction: column; gap: 5px; }
+        .input-field label { font-size: 12px; font-weight: 700; color: #475569; }
+        .input-field input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #f8fafc; }
+        .btn-group { display: flex; justify-content: space-between; border-top: 2px solid #f1f5f9; padding-top: 15px; }
+        .btn { padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none; }
+        .btn-download { background: #16a34a; color: white; }
+        .btn-download:hover { background: #15803d; }
+
+        /* ======================================================== */
+        /* 📄 تصميم التقرير الاحترافي الثابت والمحمي من قلب الحروف */
+        /* ======================================================== */
+        .report-wrapper {
+            width: 700px; 
+            background: #ffffff; 
+            position: relative; 
+            padding: 35px 30px 25px 30px; 
+            overflow: hidden; 
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+        }
+
+        .report-bg-decor {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top, #f0f9ff 0%, #e0f2fe 40%, #bae6fd 100%);
+            z-index: 1; pointer-events: none;
+        }
+
+        .report-top-border {
+            position: absolute; top: 0; left: 0; right: 0; height: 12px;
+            background: linear-gradient(90deg, #f59e0b 0%, #1d4ed8 50%, #0284c7 100%);
+            z-index: 2;
+        }
+
+        .report-inner { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 16px; }
+
+        /* هيدر التقرير */
+        .report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        
+        .resort-logo-container { width: 200px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .resort-logo-box { width: 100%; height: 140px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .resort-logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .default-logo-svg { width: 65px; height: 55px; }
+
+        /* 🔥 الحل النهائي لمنع تقلب الحروف: رسم العنوان كـ SVG متّجه ثابت */
+        .report-title-block { text-align: center; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .svg-title-container { width: 260px; height: 80px; }
+        .title-divider { display: inline-block; font-size: 14px; color: #f59e0b; margin-top: -5px; }
+        
+        /* كارت التاريخ واليوم */
+        .date-card { 
+            background: #ffffff; border-radius: 20px; padding: 6px; text-align: center; width: 130px; 
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+        }
+        .date-icon-box { background: #0b3c5d; width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 16px; margin-top: -18px; box-shadow: 0 4px 10px rgba(11, 60, 93, 0.3); }
+        .date-title-lbl { font-size: 12px; font-weight: 800; color: #627d98; margin-top: 2px; }
+        .date-day-txt { font-size: 16px; font-weight: 900; color: #f59e0b; }
+        .date-num-pill { font-size: 11px; font-weight: 800; color: white; background: #0b3c5d; border-radius: 12px; padding: 2px 12px; width: 100%; letter-spacing: 0.5px; }
+
+        /* بنر إجمالي الإيرادات الأزرق الكبير */
+        .total-revenue-banner {
+            background: linear-gradient(135deg, #0b3c5d 0%, #002b49 100%); border-radius: 20px; padding: 14px 30px;
+            display: flex; justify-content: space-between; align-items: center; color: white; 
+            box-shadow: 0 10px 25px rgba(11, 60, 93, 0.25); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .banner-label-side { display: flex; flex-direction: column; gap: 2px; }
+        .banner-label-ar { font-size: 22px; font-weight: 900; color: #ffffff; }
+        .banner-amount-center { font-size: 46px; font-weight: 900; color: #f59e0b; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .banner-icon-side { width: 55px; height: 55px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 26px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
+
+        /* الشفتات (الصباحي والمسائي) */
+        .shift-container { 
+            background: rgba(255, 255, 255, 0.75); border: 1.5px solid #d9e2ec; border-radius: 24px; 
+            padding: 24px 16px 16px 16px; position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 12px; 
+            margin-top: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.01); backdrop-filter: blur(5px);
+        }
+        .shift-tag-header { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%); 
+            background: #0b3c5d; color: white; padding: 4px 35px; border-radius: 20px; 
+            font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 6px; 
+            box-shadow: 0 4px 10px rgba(11, 60, 93, 0.25); 
+        }
+        .shift-tag-header.night { background: #0f172a; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25); }
+
+        /* الكروت والتقسيمات الداخلية */
+        .sub-block { background: #ffffff; border-radius: 16px; border: 1px solid #bcccdc; padding: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.01); overflow: hidden; }
+        
+        /* تظليل الجزء الجانبي للإجماليات بلون خفيف لتمييزه بصرياً */
+        .sub-block-right-meta { 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            width: 105px; border-left: 1px dashed #bcccdc; padding: 8px 4px; text-align: center;
+            background: #fffbeb; margin: -12px 0 -12px -12px; height: calc(100% + 24px); /* تظليل أصفر ناعم للتصاريح */
+        }
+        .sub-block.sandaat-theme .sub-block-right-meta { 
+            background: #f0f7ff; /* تظليل أزرق ناعم للسندات */
+        }
+
+        .sub-block-icon-circle { width: 36px; height: 36px; border-radius: 50%; background: #ffffff; border: 1px solid #fcd34d; display: flex; justify-content: center; align-items: center; font-size: 16px; margin-bottom: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .sub-block-icon-circle.blue-theme { background: #ffffff; border-color: #9fb3c8; }
+        .sub-block-title-txt { font-size: 16px; font-weight: 900; color: #d97706; }
+        .sub-block.sandaat-theme .sub-block-title-txt { color: #0b3c5d; }
+        .sub-block-lbl { font-size: 11px; font-weight: 800; color: #627d98; margin-top: 3px; line-height: 1.1; }
+        .sub-block-amount-big { font-size: 20px; font-weight: 900; color: #d97706; margin-top: 1px; }
+        .sub-block.sandaat-theme .sub-block-amount-big { color: #0b3c5d; }
+
+        .sub-block-left-rows { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; padding-right: 12px; }
+        .finance-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: #334155; }
+        .finance-label-group { display: flex; align-items: center; gap: 6px; font-weight: 800; color: #486581; }
+        .finance-value-num { font-size: 16px; font-weight: 900; color: #15803d; }
+
+        /* 💵 بنر إجمالي المبالغ النقدية الكاش فقط (تحت الجدول مباشرة) */
+        .cash-summary-banner {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            border-radius: 16px; padding: 12px 25px;
+            display: flex; justify-content: space-between; align-items: center; color: white;
+            box-shadow: 0 6px 15px rgba(22, 163, 74, 0.15); border: 1px solid rgba(255,255,255,0.1);
+            margin-top: 8px;
+        }
+        .cash-banner-label { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+        .cash-banner-amount { font-size: 26px; font-weight: 900; color: #ffffff; text-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+
+        /* صندوق الملاحظات */
+        .info-note-container { background: #f0f4f8; border: 1px solid #bcccdc; border-radius: 14px; padding: 12px 16px; font-size: 12px; font-weight: 700; color: #102a43; display: flex; flex-direction: column; gap: 5px; }
+        .info-note-header { color: #d97706; font-weight: 900; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+        /* الفوتر النظيف */
+        .report-footer-area { display: flex; justify-content: center; margin-top: 5px; }
+        .officer-signature-pill { background: #ffffff; border: 1px solid #bcccdc; padding: 6px 40px; border-radius: 30px; font-size: 14px; font-weight: 900; color: #102a43; box-shadow: 0 4px 10px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 6px; }
+        .officer-signature-pill span { color: #0b3c5d; font-weight: 900; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-panel">
+        <div class="panel-title">⚙️ لوحة إدخال وتحصيل البيانات الذكية</div>
+        
+        <div class="input-grid">
+            <div class="input-field">
+                <label>اختر تاريخ التقرير بالكامل</label>
+                <input type="date" id="reportDatePicker" onchange="processDateAndCalculate()">
+            </div>
+            <div class="input-field" style="grid-column: span 2;">
+                <label style="color: #2563eb;">🖼️ ارفع لوجو القرية الحقيقي ليظهر بالتقرير</label>
+                <input type="file" id="villageLogoUploader" accept="image/*" onchange="loadVillageLogo(this)">
+            </div>
+        </div>
+
+        <div class="panel-title" style="font-size:13px; color:#d97706;">☀️ حركة الشفت الصباحي</div>
+        <div class="input-grid">
+            <div class="input-field"><label>تصاريح - نقدي</label><input type="number" id="v_m_t_cash" value="3025" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>تصاريح - بنكي</label><input type="number" id="v_m_t_bank" value="2450" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>تصاريح - مسبق</label><input type="number" id="v_m_t_pre" value="5400" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>سندات - نقدي</label><input type="number" id="v_m_s_cash" value="16750" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>سندات - بنكي</label><input type="number" id="v_m_s_bank" value="11500" oninput="processDateAndCalculate()"></div>
+        </div>
+
+        <div class="panel-title" style="font-size:13px; color:#0b3c5d;">🌙 حركة الشفت المسائي</div>
+        <div class="input-grid">
+            <div class="input-field"><label>تصاريح - نقدي</label><input type="number" id="v_e_t_cash" value="0" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>تصاريح - بنكي</label><input type="number" id="v_e_t_bank" value="1200" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>تصاريح - مسبق</label><input type="number" id="v_e_t_pre" value="6525" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>سندات - نقدي</label><input type="number" id="v_e_s_cash" value="14650" oninput="processDateAndCalculate()"></div>
+            <div class="input-field"><label>سندات - بنكي</label><input type="number" id="v_e_s_bank" value="9300" oninput="processDateAndCalculate()"></div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-download" onclick="exportReportAsPng()">📥 استخراج وتحميل التقرير كصورة فوراً</button>
+        </div>
+    </div>
+
+    <div class="report-wrapper" id="captureTarget">
+        <div class="report-top-border"></div>
+        <div class="report-bg-decor"></div>
+
+        <div class="report-inner">
+            
+            <div class="report-header">
+                <div class="resort-logo-container">
+                    <div class="resort-logo-box" id="logoRenderZone">
+                        <svg class="default-logo-svg" viewBox="0 0 100 60">
+                            <circle cx="35" cy="40" r="18" fill="#f59e0b" />
+                            <path d="M70,50 Q60,20 50,45" stroke="#16a34a" stroke-width="4" fill="none"/>
+                            <path d="M20,50 Q50,52 80,50" stroke="#0284c7" stroke-width="4" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="report-title-block">
+                    <svg class="svg-title-container" viewBox="0 0 280 60">
+                        <text x="140" y="42" fill="#102a43" font-family="'Cairo', sans-serif" font-weight="900" font-size="28" text-anchor="middle">إيرادات خدمة العملاء</text>
+                    </svg>
+                    <span class="title-divider">🌴 ☀️ 🌙 🌴</span>
+                </div>
+
+                <div class="date-card">
+                    <div class="date-icon-box">📅</div>
+                    <div class="date-title-lbl">اليوم</div>
+                    <div class="date-day-txt" id="displayDayName">الأحد</div>
+                    <div class="date-num-pill" id="displayFullDate">14 / 06 / 2026</div>
+                </div>
+            </div>
+
+            <div class="total-revenue-banner">
+                <div class="banner-label-side">
+                    <span class="banner-label-ar">إجمالي الإيرادات</span>
+                </div>
+                <div class="banner-amount-center" id="displayGrandTotal">70,800</div>
+                <div class="banner-icon-side">💰</div>
+            </div>
+
+            <div class="shift-container">
+                <div class="shift-tag-header">☀️ الشفت الصباحي</div>
+                
+                <div class="sub-block">
+                    <div class="sub-block-left-rows">
+                        <div class="finance-row"><span class="finance-label-group">💵 نقدي</span><span class="finance-value-num" id="out_m_t_cash">3,025</span></div>
+                        <div class="finance-row"><span class="finance-label-group">🏛️ بنكي</span><span class="finance-value-num" id="out_m_t_bank">2,450</span></div>
+                        <div class="finance-row"><span class="finance-label-group">👛 مدفوع مسبقاً</span><span class="finance-value-num" id="out_m_t_pre">5,400</span></div>
+                    </div>
+                    <div class="sub-block-right-meta">
+                        <div class="sub-block-icon-circle">📋</div>
+                        <span class="sub-block-title-txt">التصاريح</span>
+                        <span class="sub-block-lbl">إجمالي المبلغ</span>
+                        <span class="sub-block-amount-big" id="out_m_t_total">10,875</span>
+                    </div>
+                </div>
+
+                <div class="sub-block sandaat-theme">
+                    <div class="sub-block-left-rows">
+                        <div class="finance-row"><span class="finance-label-group">💵 نقدي</span><span class="finance-value-num" id="out_m_s_cash">16,750</span></div>
+                        <div class="finance-row"><span class="finance-label-group">🏛️ بنكي</span><span class="finance-value-num" id="out_m_s_bank">11,500</span></div>
+                    </div>
+                    <div class="sub-block-right-meta">
+                        <div class="sub-block-icon-circle blue-theme">🧾</div>
+                        <span class="sub-block-title-txt">السندات</span>
+                        <span class="sub-block-lbl">إجمالي المبلغ</span>
+                        <span class="sub-block-amount-big" id="out_m_s_total">28,250</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shift-container">
+                <div class="shift-tag-header night">🌙 الشفت المسائي</div>
+                
+                <div class="sub-block">
+                    <div class="sub-block-left-rows">
+                        <div class="finance-row"><span class="finance-label-group">💵 نقدي</span><span class="finance-value-num" id="out_e_t_cash">0</span></div>
+                        <div class="finance-row"><span class="finance-label-group">🏛️ بنكي</span><span class="finance-value-num" id="out_e_t_bank">1,200</span></div>
+                        <div class="finance-row"><span class="finance-label-group">👛 مدفوع مسبقاً</span><span class="finance-value-num" id="out_e_t_pre">6,525</span></div>
+                    </div>
+                    <div class="sub-block-right-meta">
+                        <div class="sub-block-icon-circle">📋</div>
+                        <span class="sub-block-title-txt">التصاريح</span>
+                        <span class="sub-block-lbl">إجمالي المبلغ</span>
+                        <span class="sub-block-amount-big" id="out_e_t_total">7,725</span>
+                    </div>
+                </div>
+
+                <div class="sub-block sandaat-theme">
+                    <div class="sub-block-left-rows">
+                        <div class="finance-row"><span class="finance-label-group">💵 نقدي</span><span class="finance-value-num" id="out_e_s_cash">14,650</span></div>
+                        <div class="finance-row"><span class="finance-label-group">🏛️ بنكي</span><span class="finance-value-num" id="out_e_s_bank">9,300</span></div>
+                    </div>
+                    <div class="sub-block-right-meta">
+                        <div class="sub-block-icon-circle blue-theme">🧾</div>
+                        <span class="sub-block-title-txt">السندات</span>
+                        <span class="sub-block-lbl">إجمالي المبلغ</span>
+                        <span class="sub-block-amount-big" id="out_e_s_total">23,950</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cash-summary-banner">
+                <div class="cash-banner-label">💵 إجمالي الخزينة (النقدي فقط):</div>
+                <div class="cash-banner-amount" id="displayTotalCashOnly">34,425</div>
+            </div>
+
+            <div class="info-note-container">
+                <div class="info-note-header">💡 ملاحظة</div>
+                <div>📌 <b>التصاريح:</b> تشمل كل أنواع التصاريح (إيجارات - استضافات)</div>
+                <div>📌 <b>السندات:</b> تشمل كل أنواع السندات (رسوم التشغيل - سندات الأعضاء - العملاء - الشركات)</div>
+            </div>
+
+            <div class="report-footer-area">
+                <div class="officer-signature-pill">👤 مشرف القسم / <span>علي عادل</span></div>
+            </div>
+        </div>
+    </div>
+
+ <script>
+        // ضبط تاريخ اليوم تلقائياً عند تحميل الصفحة لأول مرة
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            document.getElementById('reportDatePicker').value = `${year}-${month}-${day}`;
+            processDateAndCalculate();
+        });
+
+        // دالة الحسابات والتواريخ واليوم
+        function processDateAndCalculate() {
+            const datePicker = document.getElementById('reportDatePicker');
+            if (datePicker.value) {
+                const selectedDate = new Date(datePicker.value);
+                const dayNameArabic = selectedDate.toLocaleDateString('ar-EG', { weekday: 'long' });
+                document.getElementById('displayDayName').innerText = dayNameArabic;
+                
+                const dateParts = datePicker.value.split('-');
+                document.getElementById('displayFullDate').innerText = `${dateParts[2]} / ${dateParts[1]} / ${dateParts[0]}`;
+            }
+
+            // قراءة قيم المدخلات من لوحة التحكم
+            const mtCash = parseFloat(document.getElementById('v_m_t_cash').value) || 0;
+            const mtBank = parseFloat(document.getElementById('v_m_t_bank').value) || 0;
+            const mtPre  = parseFloat(document.getElementById('v_m_t_pre').value) || 0;
+            const msCash = parseFloat(document.getElementById('v_m_s_cash').value) || 0;
+            const msBank = parseFloat(document.getElementById('v_m_s_bank').value) || 0;
+
+            const etCash = parseFloat(document.getElementById('v_e_t_cash').value) || 0;
+            const etBank = parseFloat(document.getElementById('v_e_t_bank').value) || 0;
+            const etPre  = parseFloat(document.getElementById('v_e_t_pre').value) || 0;
+            const esCash = parseFloat(document.getElementById('v_e_s_cash').value) || 0;
+            const esBank = parseFloat(document.getElementById('v_e_s_bank').value) || 0;
+
+            // حسابات المجاميع الفرعية
+            const totalMorningTasareeh = mtCash + mtBank + mtPre;
+            const totalMorningSandaat  = msCash + msBank;
+            const totalEveningTasareeh = etCash + etBank + etPre;
+            const totalEveningSandaat  = esCash + esBank;
+
+            // حسابات التجميعات الكلية المطلوبة
+            const grandRevenueTotal = totalMorningTasareeh + totalMorningSandaat + totalEveningTasareeh + totalEveningSandaat;
+            const totalCashOnlySum = mtCash + msCash + etCash + esCash;
+
+            // طباعة المخرجات داخل كروت التقرير
+            document.getElementById('out_m_t_cash').innerText = mtCash.toLocaleString('en-US');
+            document.getElementById('out_m_t_bank').innerText = mtBank.toLocaleString('en-US');
+            document.getElementById('out_m_t_pre').innerText = mtPre.toLocaleString('en-US');
+            document.getElementById('out_m_t_total').innerText = totalMorningTasareeh.toLocaleString('en-US');
+
+            document.getElementById('out_m_s_cash').innerText = msCash.toLocaleString('en-US');
+            document.getElementById('out_m_s_bank').innerText = msBank.toLocaleString('en-US');
+            document.getElementById('out_m_s_total').innerText = totalMorningSandaat.toLocaleString('en-US');
+
+            document.getElementById('out_e_t_cash').innerText = etCash.toLocaleString('en-US');
+            document.getElementById('out_e_t_bank').innerText = etBank.toLocaleString('en-US');
+            document.getElementById('out_e_t_pre').innerText = etPre.toLocaleString('en-US');
+            document.getElementById('out_e_t_total').innerText = totalEveningTasareeh.toLocaleString('en-US');
+
+            document.getElementById('out_e_s_cash').innerText = esCash.toLocaleString('en-US');
+            document.getElementById('out_e_s_bank').innerText = esBank.toLocaleString('en-US');
+            document.getElementById('out_e_s_total').innerText = totalEveningSandaat.toLocaleString('en-US');
+
+            document.getElementById('displayGrandTotal').innerText = grandRevenueTotal.toLocaleString('en-US');
+            document.getElementById('displayTotalCashOnly').innerText = totalCashOnlySum.toLocaleString('en-US');
+        }
+
+        function loadVillageLogo(inputElement) {
+            if (inputElement.files && inputElement.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('logoRenderZone').innerHTML = `<img src="${e.target.result}" alt="Village Logo">`;
+                };
+                reader.readAsDataURL(inputElement.files[0]);
+            }
+        }
+
+        function exportReportAsPng() {
+            const captureTarget = document.getElementById('captureTarget');
+            const fileDateName = document.getElementById('reportDatePicker').value || 'Report';
+            
+            html2canvas(captureTarget, { scale: 3.0, backgroundColor: "#ffffff", useCORS: true }).then(canvas => {
+                const streamData = canvas.toDataURL('image/png');
+                const downloaderLink = document.createElement('a');
+                downloaderLink.href = streamData;
+                downloaderLink.download = `Customer_Service_Revenue_${fileDateName}.png`;
+                document.body.appendChild(downloaderLink);
+                downloaderLink.click();
+                document.body.removeChild(downloaderLink);
+            });
+        }
+    </script>
+</body>
+</html>
